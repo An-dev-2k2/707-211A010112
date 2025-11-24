@@ -1,0 +1,164 @@
+<h2></h2>
+
+<div id="timer">10:00</div>
+
+<div class="modal" id="modal">
+    <div class="modal-box">
+        <h3>Hết thời gian!</h3>
+        <button onclick="location.reload()">Làm lại</button>
+    </div>
+</div>
+
+<script>
+let time = 10 * 60;
+const timerEl = document.getElementById("timer");
+const modal = document.getElementById("modal");
+
+const interval = setInterval(() => {
+    let m = Math.floor(time / 60);
+    let s = time % 60;
+
+    timerEl.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+
+    if (time <= 60) timerEl.classList.add("warn");
+
+    if (time <= 0) {
+        clearInterval(interval);
+        modal.style.display = "flex";
+    }
+
+    time--;
+}, 1000);
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Template</title>
+
+    <style>
+        /* ====== MÀU DỄ ĐỔI TẠI ĐÂY ====== */
+        :root {
+            --main-color: #7edbff;     /* màu chính */
+            --border-color: #0066ff;   /* màu viền */
+            --text-color: #3d1600;     /* màu chữ */
+            --bg-color: #fbffc3;       /* màu nền */
+            --error-color: #e74c3c;    /* lỗi */
+            --success-color: #2ecc71;  /* thành công */
+        }
+
+        /* ====== CSS FORM ====== */
+        body {
+            font-family: Arial;
+            background: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .form-box {
+            width: 360px;
+            background: rgb(208, 244, 255);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .form-box h2 {
+            color: var(--text-color);
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--main-color);
+        }
+
+        button {
+            background: var(--main-color);
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            filter: brightness(0.9);
+        }
+
+        .error { color: var(--error-color); margin-top: 10px; }
+        .success { color: var(--success-color); margin-top: 10px; }
+
+        @media (max-width: 480px) {
+            .form-box { width: 92%; }
+        }
+    </style>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Form với Avatar</title>
+<style>
+:root {
+  --main:#4CAF50; --bg:#f4f7f8; --text:#333; --border:#ccc; --error:#e74c3c; --success:#2ecc71;
+}
+body {font-family:Arial; display:flex; justify-content:center; align-items:center; min-height:100vh; margin:0; background:var(--bg);}
+.form-box {width:400px; max-width:90%; background:white; padding:40px 30px; border-radius:12px; border:1px solid var(--border); text-align:center;}
+.form-box img {width:100px; height:100px; border-radius:50%; margin-bottom:20px; object-fit:cover; border:1px solid var(--border);}
+input, button {width:100%; padding:14px; margin-top:12px; border-radius:8px; border:1px solid var(--border); font-size:16px;}
+input:focus {outline:none; border-color:var(--main); box-shadow:0 0 5px rgba(76,175,80,0.3);}
+button {border:none; background:var(--main); color:white; font-weight:bold; cursor:pointer;}
+button:hover{filter:brightness(0.9);}
+label{display:block; margin-top:15px; font-size:14px; color:var(--text);}
+.error{color:var(--error); margin-top:12px; font-size:14px;}
+.success{color:var(--success); margin-top:12px; font-size:14px;}
+@media(max-width:480px){.form-box{width:95%; padding:30px 20px;}}
+</style>
+</head>
+<body>
+<div class="form-box">
+<img src="avatar.jpg" alt="Avatar">
+<h2>Đăng ký</h2>
+<input type="text" id="name" placeholder="Tên người dùng">
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Mật khẩu">
+<label><input type="checkbox" id="agree"> Đồng ý điều khoản</label>
+<button onclick="register()">Đăng ký</button>
+<p id="msg"></p>
+</div>
+
+<script>
+function register(){
+  const n=document.getElementById("name").value.trim(),
+        e=document.getElementById("email").value.trim(),
+        p=document.getElementById("password").value,
+        a=document.getElementById("agree").checked,
+        m=document.getElementById("msg");
+  const er=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const pr=/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+  if(!n||!e||!p||!a){m.textContent="Vui lòng điền đủ thông tin!"; m.className="error"; return;}
+  if(!er.test(e)){m.textContent="Email không hợp lệ!"; m.className="error"; return;}
+  if(!pr.test(p)){m.textContent="Mật khẩu ≥8 ký tự, hoa/thường/số!"; m.className="error"; return;}
+  localStorage.setItem("user",JSON.stringify({n,e,p}));
+  m.textContent="Đăng ký thành công!"; m.className="success";
+}
+</script>
+</body>
+</html>
+<h1>Contact</h1>

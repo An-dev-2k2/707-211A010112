@@ -1,0 +1,73 @@
+!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập 02 - Form đăng ký</title>
+    <style>
+        body { font-family: Arial; display: flex; justify-content: center; margin-top: 40px; }
+        .form-box { width: 350px; padding: 20px; border: 1px solid #522c00; border-radius: 10px; }
+        input, button { width: 100%; padding: 10px; margin-top: 10px; }
+        button { cursor: pointer; }
+        .error { color: red; margin-top: 10px; }
+        .success { color: green; margin-top: 10px; }
+        @media (max-width: 480px) {
+            .form-box { width: 95%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-box">
+    <h2>Đăng ký tài khoản</h2>
+
+    <input type="text" id="name" placeholder="Tên người dùng">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Mật khẩu">
+    <label>
+        <input type="checkbox" id="agree"> Đồng ý điều khoản
+    </label>
+    <button onclick="register()">Đăng ký</button>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+function register() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const pass = document.getElementById("password").value;
+    const agree = document.getElementById("agree").checked;
+    const msg = document.getElementById("msg");
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,}$/;
+
+    if (!name || !email || !pass) {
+        msg.textContent = "Vui lòng điền đầy đủ thông tin!";
+        msg.className = "error";
+        return;
+    }
+    if (!emailRegex.test(email)) {
+        msg.textContent = "Email không hợp lệ!";
+        msg.className = "error";
+        return;
+    }
+    if (!passRegex.test(pass)) {
+        msg.textContent = "Mật khẩu phải có 8 ký tự, gồm hoa/thường/số!";
+        msg.className = "error";
+        return;
+    }
+    if (!agree) {
+        msg.textContent = "Bạn phải đồng ý điều khoản!";
+        msg.className = "error";
+        return;
+    }
+
+    const user = { name, email, pass };
+    localStorage.setItem("user", JSON.stringify(user));
+
+    msg.textContent = "Đăng ký thành công!";
+    msg.className = "success";
+}
+</script>
+<!-- Bài 2 -->

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài tập 01 - Danh sách sản phẩm</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .title { text-align: center; margin-bottom: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
+        .item { border: 1px solid #4e2600; padding: 15px; border-radius: 10px; text-align: center; }
+        .search-box { display: flex; gap: 10px; margin-bottom: 15px; }
+        .error { color: red; font-weight: bold; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+<h2 class="title">Danh sách sản phẩm</h2>
+
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Nhập tên sản phẩm...">
+    <button onclick="searchProduct()">Tìm kiếm</button>
+</div>
+
+<p id="errorMsg" class="error"></p>
+
+<div id="productList" class="grid"></div>
+
+<script>
+const products = [
+    { id: 1, name: "Cà phê Sữa đá", price: 25000 },
+    { id: 2, name: "Trà đào cam sả", price: 30000 },
+    { id: 3, name: "Bánh mì thịt", price: 20000 },
+    { id: 4, name: "Hồng trà sữa", price: 28000 },
+    { id: 5, name: "Cà phê đen", price: 22000 }
+];
+
+function showProducts(list) {
+    const c = document.getElementById("productList");
+    c.innerHTML = "";
+    list.forEach(p => {
+        c.innerHTML += `
+            <div class="item">
+                <h3>${p.name}</h3>
+                <p>Giá: ${p.price}đ</p>
+            </div>
+        `;
+    });
+}
+
+showProducts(products);
+
+function searchProduct() {
+    let keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+    keyword = keyword.replace(/[^a-zA-Z0-9 áàảãạăâđéèẽêíìĩóòõôơúùũư]/g, "");
+
+    const result = products.filter(p =>
+        p.name.toLowerCase().includes(keyword)
+    );
+
+    if (result.length === 0) {
+        document.getElementById("errorMsg").textContent = "Không tìm thấy sản phẩm!";
+        showProducts(products);
+    } else {
+        document.getElementById("errorMsg").textContent = "";
+        showProducts(result);
+    }
+}
+</script>
+
+</body>
+</html><!-- Bài 1 -->
